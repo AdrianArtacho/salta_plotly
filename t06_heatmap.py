@@ -61,61 +61,17 @@ df_monthly = df_monthly[['SO2', 'NO2', 'O3', 'CO', 'PM10', 'PM2.5']].reset_index
 
     # print(df_monthly.head())
 
+## Pivot the DataFrame
+df_pivot = pd.pivot_table(df_monthly,
+                          values='PM2.5',
+                          index='District',
+                          columns='YM')
+df_pivot
 
-## Now that everything is ready, let´s do the multiple time-series plot.
-# sns.set_style('darkgrid')
-# sns.set(rc={'figure.figsize':(14,8)})
+plt.figure(figsize = (40,19))
+plt.title('Average Monthly PM2.5 (mircrogram/m3)')
 
-
-# ax = sns.lineplot(data=df_monthly, x ='YM', y = 'PM2.5',
-#                   hue='District', palette='viridis',
-#                   legend='full', lw=3)
-
-
-# ax.xaxis.set_major_locator(ticker.MultipleLocator(4))
-# plt.legend(bbox_to_anchor=(1, 1))
-# plt.ylabel('PM2.5 (µg/m3)')
-# plt.xlabel('Year-Month')
-# plt.show()
-
-#extract color palette, the palette can be changed
-pal = list(sns.color_palette(palette='viridis', n_colors=len(list_scode)).as_hex())
-
-
-# fig = go.Figure()
-# for d,p in zip(list_district, pal):
-#     fig.add_trace(go.Scatter(x = df_monthly[df_monthly['District']==d]['YM'],
-#                              y = df_monthly[df_monthly['District']==d]['PM2.5'],
-#                              name = d,
-#                              line_color = p, 
-#                              fill='tozeroy'))   #'tozeroy' #None
-
-# fig.show()
-
-## Comparing one by one with Small Multiple Time Series
-## The code on the official website link is here:
-## https://seaborn.pydata.org/examples/timeseries_facets.html
-
-sns.set_theme(style='dark')
-
-
-g = sns.relplot(data = df_monthly, x = "YM", y = "PM2.5",
-                col = "District", hue = "District",
-                kind = "line", palette = "Spectral",   
-                linewidth = 4, zorder = 5,
-                col_wrap = 5, height = 3, aspect = 1.5, legend = False
-               )
-
-#add text and silhouettes
-for time, ax in g.axes_dict.items():
-    ax.text(.1, .85, time,
-            transform = ax.transAxes, fontweight="bold"
-           )
-    sns.lineplot(data = df_monthly, x = "YM", y = "PM2.5", units="District",
-                 estimator = None, color= ".7", linewidth=1, ax=ax
-                )
-
-ax.set_xticks('')
-g.set_titles("")
-g.set_axis_labels("", "PM2.5")
-g.tight_layout()
+sns.heatmap(df_pivot, annot=True, cmap='RdYlBu_r', fmt= '.4g',)
+plt.xlabel('Year-Month')
+plt.ylabel('District')
+plt.show()

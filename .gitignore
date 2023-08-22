@@ -50,6 +50,10 @@ Thumbs.db
 
 # Ignore test data
 AirPollutionSeoul/*
+charts/*
+radar/*
+cir_bar/*
+rad_bar/*
 
 # Environments
 .venv
