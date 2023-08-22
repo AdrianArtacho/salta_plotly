@@ -52,27 +52,25 @@ df['Month'] = list_Month
 # #create a monthly dataframe
 # df_monthly = df.groupby(['Station code', 'District', 'YM', 'Year', 'Month']).mean()
 df_monthly = df.groupby(['Station code', 'District', 'YM', 'Year', 'Month']).mean(numeric_only=True)
-
-df_monthly = df.groupby(['Station code', 'District', 'YM', 'Year', 'Month']).transform("median", numeric_only=True)
-    # print(df_monthly.head())
-
-
 df_monthly = df_monthly[['SO2', 'NO2', 'O3', 'CO', 'PM10', 'PM2.5']].reset_index()
-df_monthly = df_monthly[['SO2', 'NO2', 'O3', 'CO', 'PM10', 'PM2.5']]
 
     # print(df_monthly.head())
-# exit()
 
-## Multiple time-series plot
+
+## Now that everything is ready, let´s do the multiple time-series plot.
 sns.set_style('darkgrid')
 sns.set(rc={'figure.figsize':(14,8)})
+
 
 ax = sns.lineplot(data=df_monthly, x ='YM', y = 'PM2.5',
                   hue='District', palette='viridis',
                   legend='full', lw=3)
+
 
 ax.xaxis.set_major_locator(ticker.MultipleLocator(4))
 plt.legend(bbox_to_anchor=(1, 1))
 plt.ylabel('PM2.5 (µg/m3)')
 plt.xlabel('Year-Month')
 plt.show()
+
+# exit()
