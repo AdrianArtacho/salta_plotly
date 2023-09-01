@@ -1,29 +1,32 @@
-# README #
+# Notation: PLOTLY
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Following instructions from:
 
-### What is this repository for? ###
+<https://towardsdatascience.com/8-visualizations-with-python-to-handle-multiple-time-series-data-19b5b2e66dd0>
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+---
 
-### How do I get set up? ###
+## USAGE
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+Just run some of the scripts on the root folder.
 
-### Contribution guidelines ###
+```sh
+source .venv/bin/activate
 
-* Writing tests
-* Code review
-* Other guidelines
+python t11_ridge.py
+```
 
-### Who do I talk to? ###
+- [Issue:](issues/issues.md) [False](issues/issues.md#issue-false)
+- [Issue:](issues/issues.md) [layout changed to tight](issues/issues.md#issue-layout-has-changed-to-tight)
+- [Issue:](issues/issues.md) [certificate failed](issues/issues.md#issue-certificate-verify-failed)
+- [Issue:](issues/issues.md) [No module named pip](issues/issues.md#issue-no-module-named-pip)
+- [Issue:](issues/issues.md) [remove-png-from-git](issues/issues.md#issue-remove-png-from-git)
 
-* Repo owner or admin
-* Other community or team contact
+---
+
+## KDE Estimation
+
+Seems to be an interesting [function](tests/kde-estimation/kde-estimation.py):
+
+<https://seaborn.pydata.org/tutorial/distributions.html#tutorial-kde>
+<https://seaborn.pydata.org/generated/seaborn.kdeplot.html>

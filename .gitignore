@@ -48,3 +48,16 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Ignore test data
+AirPollutionSeoul/*
+charts/*
+tests/charts/*
+Tests/charts/kde/*
+radar/*
+cir_bar/*
+rad_bar/*
+*.png
+*.jpg
+
+# Environments
+.venv
