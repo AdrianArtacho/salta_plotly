@@ -10,6 +10,7 @@ Following instructions from:
 
 Just run some of the scripts on the root folder.
 
+<<<<<<< HEAD
 ```sh
 source .venv/bin/activate
 
@@ -30,3 +31,24 @@ Seems to be an interesting [function](tests/kde-estimation/kde-estimation.py):
 
 <https://seaborn.pydata.org/tutorial/distributions.html#tutorial-kde>
 <https://seaborn.pydata.org/generated/seaborn.kdeplot.html>
+=======
+---
+
+## ISSUES
+
+### #1 | False
+
+Remebter
+
+---
+
+### #2 | UserWarning: The figure layout has changed to tight
+
+It [seems](https://stackoverflow.com/questions/37309559/using-matplotlib-giving-me-the-following-warning-userwarning-tight-layout) to be a known and [open issue](https://github.com/matplotlib/matplotlib/issues/1852).
+
+### #3 | urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)>
+
+<https://stackoverflow.com/questions/50236117/scraping-ssl-certificate-verify-failed-error-for-http-en-wikipedia-org>
+
+If you're using macOS go to Macintosh HD > Applications > Python3.6 folder (or whatever version of python you're using) > double click on "Install Certificates.command".
+>>>>>>> adaf241b85dbe1725274c0bd0a0cd66e4e342fdb
