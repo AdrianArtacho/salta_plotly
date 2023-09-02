@@ -20,7 +20,7 @@ def main(gen_filename):
     # gen_filename = 'generated'
     pseudotime_min = 5.0
     pseudotime_max = 40.0
-    feature = 'dummy'
+    # feature = 'dummy'
 
     ##------------------------------------------------------
 
