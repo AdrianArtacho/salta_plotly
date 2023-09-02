@@ -1,1 +1,1 @@
-"{\"gen_filename\": \"test\", \"pseudotime_min\": 5.0, \"pseudotime_max\": 40.0, \"min_definition\": 0.1, \"feat_list\": {\"dummy\": {\"pseudotime_left\": 10, \"pseudotime_right\": 20}}}"
+"{\"gen_filename\": \"test\", \"pseudotime_min\": 5.0, \"pseudotime_max\": 40.0, \"min_definition\": 0.1, \"feat_list\": {\"dummy\": {\"pseudotime_left\": 10, \"pseudotime_right\": 20}, \"niner\": {\"pseudotime_left\": 9, \"pseudotime_right\": 29}}}"

@@ -8,12 +8,12 @@ Following instructions from:
 
 ## USAGE
 
-Just run some of the scripts on the root folder.
+Just run the main scripts on the root folder.
 
 ```sh
 source .venv/bin/activate
 
-python t11_ridge.py
+python PLOT.py
 ```
 
 - [Issue:](issues/issues.md) [False](issues/issues.md#issue-false)

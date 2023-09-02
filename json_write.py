@@ -1,30 +1,41 @@
 import json
 
-feat_name = 'dummy'
-feat_data = {'pseudotime_left':10, 'pseudotime_right':20}
+#---- default variables
+# gen_filename = 'test'
+#---------------------
 
-##---- Later, I could set a loop to add all features to the 'feat_list'
-feat_list = {feat_name:feat_data} # {'dummy1':88, 'dummy2':99}
+def main(gen_filename):
+    feat_name = 'dummy'
+    feat_data = {'pseudotime_left':10, 'pseudotime_right':20}
 
-##---- Global variables
-gen_filename = 'test'
-pseudotime_min = 5.0
-pseudotime_max = 40.0
-min_definition = 0.1
+    feat_name2 = 'niner'
+    feat_data2 = {'pseudotime_left':9, 'pseudotime_right':29}
 
-##---- building dictionary
-data = {}
-data['gen_filename'] = gen_filename
-data['pseudotime_min'] = pseudotime_min
-data['pseudotime_max'] = pseudotime_max
-data['min_definition'] = min_definition
-data['feat_list'] = feat_list
-json_data = json.dumps(data)
+    ##---- Later, I could set a loop to add all features to the 'feat_list'
+    # feat_list = {feat_name:feat_data} 
+    feat_list = {feat_name:feat_data, feat_name2:feat_data2} 
 
-print(json_data)
+    ##---- Global variables
+    gen_filename = gen_filename
+    pseudotime_min = 5.0
+    pseudotime_max = 40.0
+    min_definition = 0.1
 
-##---- writing data to a file:
-# f = open(gen_filename+'.json', 'wb')
-# f.write(data)
-with open(gen_filename + '_json.json', 'w') as f:
-    json.dump(json_data, f)
+    ##---- building dictionary
+    data = {}
+    data['gen_filename'] = gen_filename
+    data['pseudotime_min'] = pseudotime_min
+    data['pseudotime_max'] = pseudotime_max
+    data['min_definition'] = min_definition
+    data['feat_list'] = feat_list
+    json_data = json.dumps(data)
+
+    print(json_data)
+
+    ##---- writing data to a file:
+    with open(gen_filename + '_json.json', 'w') as f:
+        json.dump(json_data, f)
+
+
+if __name__ == "__main__":
+    main()
