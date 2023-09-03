@@ -17,6 +17,8 @@ def main(gen_filename):
     # gen_filename = 'test'
     ##---- Here starts the plotting part
     df_ridge = pd.read_csv(gen_filename+'.csv')
+    # print(df_ridge)
+    # exit()
     # print("max value:", df_ridge['x_axis'].max())
     # print("min value:", df_ridge['x_axis'].min())
 

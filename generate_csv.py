@@ -17,50 +17,41 @@ def main(gen_filename):
     pseudotime_left = 10
     pseudotime_right = 20
     min_definition = 0.1
-    # gen_filename = 'generated'
     pseudotime_min = 5.0
     pseudotime_max = 40.0
-    # feature = 'dummy'
-
     ##------------------------------------------------------
 
     ##---- Read parameters from a JSON file onto a dictionary
+    print("Reading parameters from", gen_filename + '_json.json', "...")
     with open(gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
+
     input_data = json.loads(input_json)
-    print(input_data)
     print(json.dumps(input_data, indent = 4, sort_keys=True))   # pretty print JSON
-    # print(type(input_data))
     # exit()
 
     ##---- Parse dictionary onto PARAMETERS (global)
     min_definition = input_data['min_definition']
-    gen_filename = input_data['gen_filename']
-    pseudotime_min = input_data['pseudotime_min']
-    pseudotime_max = input_data['pseudotime_max']
+    pseudotime_min = input_data['time_range'][0]
+    pseudotime_max = input_data['time_range'][1]
 
     ##---- Parsing non-global parameters
     dict_features = []
     for i in input_data['feat_list'].keys():
         dict_features.append(i)
 
-    print(dict_features)    # list with all the features'keys
+    print("Available features:", dict_features)    # list with all the features'keys
 
 
 
     def generate_csv(csv_name, pseudotime_left, pseudotime_right, min_definition, pseudotime_min, pseudotime_max):
         ##---- Plot between -10 and 10 with .001 steps.
         x_axis = np.arange(pseudotime_left, pseudotime_right, min_definition)
-        # print(x_axis)
-        # print(x_axis.size)
-            # exit()
 
         ##---- Calculating mean and standard deviation, asuming a standard normal distribution
         mean = statistics.mean(x_axis)
         sd = statistics.stdev(x_axis)
-        # print(mean)
-        # print(sd)
 
         ##---- Generating y_axis values, described by the mean and the standard deviation
         y_axis = norm.pdf(x_axis, mean, sd)
@@ -89,6 +80,7 @@ def main(gen_filename):
         print("Processing data from feature:", i)
         feature_specific_dict = input_data['feat_list'][i]
         # print(feature_specific_dict)
+        # exit()
         pseudotime_left = feature_specific_dict['pseudotime_left']
         # print('pseudotime_left', pseudotime_left)
         pseudotime_right = feature_specific_dict['pseudotime_right']
@@ -98,7 +90,7 @@ def main(gen_filename):
 
 
     ##---- merge all CSV files (all features in one CSV file)
-    df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature'])  # empty dataframe to fo the merging
+    df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature'])  # empty dataframe to prepare the merging
 
     for i in dict_features:
         df_added = pd.read_csv(gen_filename + '-' + i + '.csv')
