@@ -16,9 +16,9 @@ def main(gen_filename):
     ##---- PARAMETERS (default)
     pseudotime_left = 10
     pseudotime_right = 20
-    min_definition = 0.1
-    pseudotime_min = 5.0
-    pseudotime_max = 40.0
+    # min_definition = 0.1
+    # pseudotime_min = 5.0
+    # pseudotime_max = 40.0
     ##------------------------------------------------------
 
     ##---- Read parameters from a JSON file onto a dictionary
@@ -26,26 +26,25 @@ def main(gen_filename):
     with open(gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
-
-    input_data = json.loads(input_json)
-    print(json.dumps(input_data, indent = 4, sort_keys=True))   # pretty print JSON
-    # exit()
+    # print(type(input_json))
+    # input_data = json.loads(input_json)
+    print(json.dumps(input_json, indent = 4, sort_keys=True))   # pretty print JSON
 
     ##---- Parse dictionary onto PARAMETERS (global)
-    min_definition = input_data['min_definition']
-    pseudotime_min = input_data['time_range'][0]
-    pseudotime_max = input_data['time_range'][1]
+    min_definition = input_json['min_definition']
+    pseudotime_min = input_json['time_range'][0]
+    pseudotime_max = input_json['time_range'][1]
 
     ##---- Parsing non-global parameters
-    dict_features = []
-    for i in input_data['feat_list'].keys():
+    dict_features = []  # just the names of the fealures, in a list
+    for i in input_json['feat_list'].keys():
         dict_features.append(i)
 
     print("Available features:", dict_features)    # list with all the features'keys
 
-
-
-    def generate_csv(csv_name, pseudotime_left, pseudotime_right, min_definition, pseudotime_min, pseudotime_max):
+    def generate_csv(csv_name, pseudotime_tuples, min_definition, pseudotime_min, pseudotime_max):
+        pseudotime_left = pseudotime_tuples[0]
+        pseudotime_right = pseudotime_tuples[1]
         ##---- Plot between -10 and 10 with .001 steps.
         x_axis = np.arange(pseudotime_left, pseudotime_right, min_definition)
 
@@ -65,7 +64,8 @@ def main(gen_filename):
         y_axis_ctxt = np.concatenate((y_ctxt_min, y_axis, y_ctxt_max))
 
         ##---- Create dataframe from x_values and y_values
-        normal_values = {'x_axis': x_axis_ctxt, 'y_axis': y_axis_ctxt, 'feature': csv_name}
+        normal_values = {'x_axis': x_axis_ctxt, 'y_axis': y_axis_ctxt, 'feature': csv_name, 
+                         'tuple': str(pseudotime_left)+'-'+str(pseudotime_right)}
         df_normal = pd.DataFrame(normal_values)
 
         ##---- plotting normal distribution
@@ -78,15 +78,14 @@ def main(gen_filename):
 
     for i in dict_features:
         print("Processing data from feature:", i)
-        feature_specific_dict = input_data['feat_list'][i]
-        # print(feature_specific_dict)
-        # exit()
+        feature_specific_dict = input_json['feat_list'][i]  # E.g. 'dammy'
         pseudotime_left = feature_specific_dict['pseudotime_left']
         # print('pseudotime_left', pseudotime_left)
         pseudotime_right = feature_specific_dict['pseudotime_right']
         # print('pseudotime_right', pseudotime_right)
+        pseudotime_tuples = (pseudotime_left, pseudotime_right)
         
-        generate_csv(i, pseudotime_left, pseudotime_right, min_definition, pseudotime_min, pseudotime_max)
+        generate_csv(i, pseudotime_tuples, min_definition, pseudotime_min, pseudotime_max)
 
 
     ##---- merge all CSV files (all features in one CSV file)

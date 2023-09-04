@@ -1,0 +1,18 @@
+{
+    "feat_list": {
+        "dammy": {
+            "pseudotime_left": 3133,
+            "pseudotime_right": 6966
+        },
+        "noner": {
+            "pseudotime_left": 8300,
+            "pseudotime_right": 19766
+        }
+    },
+    "gen_filename": "tsst",
+    "min_definition": 1.0,
+    "time_range": [
+        0,
+        276666
+    ]
+}
