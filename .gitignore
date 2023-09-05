@@ -49,21 +49,10 @@ Thumbs.db
 *.wmv
 
 # Ignore test data
-AirPollutionSeoul/*
-charts/*
-<<<<<<< HEAD
-tests/charts/*
-Tests/charts/kde/*
-radar/*
-cir_bar/*
-rad_bar/*
+examples/AirPollutionSeoul/*
+examples/tests/charts/*
 *.png
 *.jpg
-=======
-radar/*
-cir_bar/*
-rad_bar/*
->>>>>>> adaf241b85dbe1725274c0bd0a0cd66e4e342fdb
 
 # Environments
 .venv

@@ -1,15 +1,15 @@
 {
     "feat_list": {
-        "dammy": {
+        "dummy": {
             "pseudotime_left": 3133,
             "pseudotime_right": 6966
         },
-        "noner": {
+        "second": {
             "pseudotime_left": 8300,
             "pseudotime_right": 19766
         }
     },
-    "gen_filename": "tsst",
+    "gen_filename": "test",
     "min_definition": 1.0,
     "time_range": [
         0,

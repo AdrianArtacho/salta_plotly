@@ -15,7 +15,7 @@ from scipy.stats import norm
 
 def main(gen_filename):
     ##---- Here starts the plotting part
-    df_ridge = pd.read_csv(gen_filename+'.csv')
+    df_ridge = pd.read_csv('OUTPUT/'+gen_filename+'.csv')
     # exit()
     # print("max value:", df_ridge['x_axis'].max())
     # print("min value:", df_ridge['x_axis'].min())
@@ -57,7 +57,7 @@ def main(gen_filename):
 
         
     kde_ridge(df_ridge, 'x_axis', 'feature', "Awesome Title")   # is it x_values or y_values?
-    plt.savefig(gen_filename + '.png')
+    plt.savefig('OUTPUT/'+gen_filename + '.png')
     plt.show()
 
 if __name__ == "__main__":

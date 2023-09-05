@@ -1,6 +1,7 @@
-##---- The idea of this script is to generate a normal
-##---- distribution from the beginning/end points (aka. cuts)
-##---- and display a kde within a larger value space (aka. pseudo-timeline)
+""" The idea of this script is to generate a normal
+    distribution from the beginning/end points (aka. cuts)
+    and display a kde within a larger value space (aka. pseudo-timeline)
+"""
 
 import numpy as np
 import pandas as pd
@@ -22,8 +23,8 @@ def main(gen_filename):
     ##------------------------------------------------------
 
     ##---- Read parameters from a JSON file onto a dictionary
-    print("Reading parameters from", gen_filename + '_json.json', "...")
-    with open(gen_filename + '_json.json', 'r') as f:
+    print("Reading parameters from", 'OUTPUT/'+ gen_filename + '_json.json', "...")
+    with open('OUTPUT/'+gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
     # print(type(input_json))
@@ -73,7 +74,7 @@ def main(gen_filename):
         # plt.show()
 
         ##---- Save to CSV
-        df_normal.to_csv(gen_filename+'-'+csv_name+'.csv', index=False)
+        df_normal.to_csv('OUTPUT/'+gen_filename+'-'+csv_name+'.csv', index=False)
 
 
     for i in dict_features:
@@ -92,14 +93,14 @@ def main(gen_filename):
     df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature'])  # empty dataframe to prepare the merging
 
     for i in dict_features:
-        df_added = pd.read_csv(gen_filename + '-' + i + '.csv')
+        df_added = pd.read_csv('OUTPUT/'+gen_filename + '-' + i + '.csv')
         frames_to_merge = [df_prior, df_added]
         df_merged = pd.concat(frames_to_merge)
             # print('df_merged:')
             # print(df_merged)
         df_prior = df_merged    # Now the merged frame is the new 'prior'
 
-    df_prior.to_csv(gen_filename + '.csv', index=False)
+    df_prior.to_csv('OUTPUT/'+gen_filename + '.csv', index=False)
     print("Merged CSV saved as", gen_filename + '.csv')
 
 if __name__ == "__main__":

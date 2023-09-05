@@ -46,7 +46,7 @@ def main(gen_filename, time_minmax, pseudotimes, definition_factor):
     # with open(gen_filename + '_json.json', 'w') as f:
     #     json.dump(json_data, f)
 
-    with open(gen_filename + '_json.json', 'w', encoding='utf-8') as f:
+    with open('OUTPUT/'+gen_filename + '_json.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, sort_keys = True, indent=4)
     print("Notation saved as", gen_filename + '_json.json')
 

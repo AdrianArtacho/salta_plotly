@@ -1,14 +1,14 @@
 import json
 
 #---- default variables
-gen_filename = 'tsst'
+gen_filename = 'test'
 definition_factor = 1000 # 1 = seconds; 1000 =  milllisecods
 #---------------------
 print("Project:", '['+gen_filename+'].', "Definition factor:", definition_factor)
 
 import gui_abstractions.gui_choosefile as gui_choosefile
 output = gui_choosefile.main(['Choose exchange JSON file',
-                             '../../../comparesegments/json',
+                             'INPUT/',
                              'json'])
 
 #--- Opening exchange JSON file
@@ -30,10 +30,10 @@ tupitem2 = tuple(map(frame_to_seconds, exchange_json['tuples'][1]))
 print(tupitem1, tupitem2)
 # exit()
 
-featuple1 = ('dammy', [tupitem1])
+featuple1 = ('dummy', [tupitem1])
 print(featuple1)
 
-featuple2 = ('noner', [tupitem2])
+featuple2 = ('second', [tupitem2])
 print(featuple2)
 
 featlist = [featuple1, featuple2]
