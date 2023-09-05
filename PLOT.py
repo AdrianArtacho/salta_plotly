@@ -69,7 +69,7 @@ json_write.main(gen_filename, time_minmax, featuredict, min_definition)
 import generate_csv
 generate_csv.main(gen_filename)
 
-exit()
+# exit()
 
 import ridgeplot
 ridgeplot.main(gen_filename)
