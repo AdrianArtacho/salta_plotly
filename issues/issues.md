@@ -1,8 +1,8 @@
 # ISSUES
 
-## Issue: `False`
+## Issue: `Time axis doesn't match data`
 
-Remebter
+I think the KDE produces some artifact in the way the curves are displayed in the X-axis, which doesn't seem to correspont to the original values. I tried entering values in milliseconds (`multiplication_factor` = 1000) with an additional decimal point (`decimal_point` = 1) and a `min_definition` of 0.1, but the plot looks clunky...
 
 ---
 
@@ -23,17 +23,3 @@ urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
 If you're using macOS go to Macintosh HD > Applications > Python3.6 folder (or whatever version of python you're using) > double click on "Install Certificates.command".
 
 ---
-
-## Issue: `No module named 'pip'`
-
-```python
-python3 -m ensurepip
-```
-
----
-
-## Issue: `remove .png from GIT`
-
-```python
-python3 -m ensurepip
-```

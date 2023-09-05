@@ -1,53 +1,75 @@
 import json
+import PySimpleGUI as sg
 
 #---- default variables
-gen_filename = 'test'
-definition_factor = 1000 # 1 = seconds; 1000 =  milllisecods
-#---------------------
-print("Project:", '['+gen_filename+'].', "Definition factor:", definition_factor)
+gen_filename = 'test'   # All derivative files will carry this string at the beginning of their name
+print("Project:", '['+gen_filename+'].')
 
-import gui_abstractions.gui_choosefile as gui_choosefile
-output = gui_choosefile.main(['Choose exchange JSON file',
-                             'INPUT/',
-                             'json'])
-
-#--- Opening exchange JSON file
-f = open(output)
-exchange_json = json.load(f) # returns JSON object as a dictionary
-
-print(json.dumps(exchange_json, indent = 4, sort_keys=True))   # pretty print JSON
+#----- Not sure about the best combination for a nice and accurate plot...
+multiplication_factor = 1000 # 1 = seconds; 1000 =  milllisecods
+decimal_points = 1
+min_definition = 0.1
 
 def frame_to_seconds(frame_number):
     framerate = exchange_json['framerate']
-    result = frame_number / framerate
-    return int(result * definition_factor)
+    result = int(frame_number * multiplication_factor * 10**decimal_points / framerate) / 10**decimal_points
+    return result
 
-#-------------------------------
-print(exchange_json['tuples'][0])
 
-tupitem1 = tuple(map(frame_to_seconds, exchange_json['tuples'][0]))
-tupitem2 = tuple(map(frame_to_seconds, exchange_json['tuples'][1]))
-print(tupitem1, tupitem2)
-# exit()
 
-featuple1 = ('dummy', [tupitem1])
-print(featuple1)
+#--------------------- Load one or more files
+files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder='INPUT/')
+files_list = files.split(';')
 
-featuple2 = ('second', [tupitem2])
-print(featuple2)
+print("Amount of features (input values) loaded is:", len(files_list))
 
-featlist = [featuple1, featuple2]
-print("featlist:", featlist)
-# exit()
+# import gui_abstractions.gui_choosefile as gui_choosefile
+# output = gui_choosefile.main(['Choose exchange JSON file', 'INPUT/', 'json'])
+
+#--- Opening exchange JSON files
+
+featuredict = {} # Empty dictionary
+highest_frames = set()
+
+for file in files_list:
+    print(file)
+
+    # exit()
+    f = open(file)
+    exchange_json = json.load(f) # returns JSON object as a dictionary
+    highest_frames.add(exchange_json['highest_frame'])
+    defining_string = exchange_json['source'].split('_')[-1]
+    exchange_tuples = exchange_json['tuples']   
+    print("Feature:", defining_string, "("+str(len(exchange_tuples)) + " value pairs)")
+
+    tuples_list = []
+
+    for value_pair in exchange_tuples:
+        tupitem = tuple(map(frame_to_seconds, value_pair))
+        tuples_list.append(tupitem)
+
+    featuredict[defining_string] = tuples_list
 
 #---------------------------------
-import json_write
-json_write.main(gen_filename, (frame_to_seconds(0), frame_to_seconds(8300)), featlist, definition_factor/1000)
-#TODO - option to trim the beginning?
 
+if len(highest_frames) != 1:
+    print("There is a discrepancy in the number of frames!!", highest_frames)
+    exit()
+
+max_frame = next(iter(highest_frames))
+# print(max_frame)
+# print(int(highest_frames))
+time_minmax = (frame_to_seconds(0), frame_to_seconds(max_frame))
+
+# exit()
+import json_write
+json_write.main(gen_filename, time_minmax, featuredict, min_definition)
+
+# exit()
 import generate_csv
 generate_csv.main(gen_filename)
-# exit()
+
+exit()
 
 import ridgeplot
 ridgeplot.main(gen_filename)
