@@ -53,6 +53,7 @@ examples/AirPollutionSeoul/*
 examples/tests/charts/*
 *.png
 *.jpg
+!images/*
 
 # Environments
 .venv
