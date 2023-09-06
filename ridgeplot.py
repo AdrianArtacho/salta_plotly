@@ -1,24 +1,10 @@
-##---- The idea of this script is to generate a normal
-##---- distribution from the beginning/end points (aka. cuts)
-##---- and display a kde within a larger value space (aka. pseudo-timeline)
-
-import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import matplotlib.ticker as ticker
-import plotly.graph_objects as go
-from scipy.stats import norm
 
-##---- PARAMETERS (default)
-# gen_filename = 'test'
+def main(gen_filename): # E.g. 'test'
 
-def main(gen_filename):
-    ##---- Here starts the plotting part
     df_ridge = pd.read_csv('OUTPUT/'+gen_filename+'.csv')
-    # exit()
-    # print("max value:", df_ridge['x_axis'].max())
-    # print("min value:", df_ridge['x_axis'].min())
 
     #---- change color scale for each feature
     list_features = list(set(df_ridge['feature']))
@@ -56,7 +42,7 @@ def main(gen_filename):
         return g
 
         
-    kde_ridge(df_ridge, 'x_axis', 'feature', "Awesome Title")   # is it x_values or y_values?
+    kde_ridge(df_ridge, 'x_axis', 'feature', "Awesome Title")
     plt.savefig('OUTPUT/'+gen_filename + '.png')
     plt.show()
 
