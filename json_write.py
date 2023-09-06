@@ -14,16 +14,14 @@ Returns:
 
 import json
 
-def main(gen_filename, time_minmax, feat_list, min_definition):
-    ##---- building dictionary
+
+
+def main(gen_filename, time_minmax, featuredict, min_definition):
     data = {}
     data['gen_filename'] = gen_filename
     data['time_range'] = (time_minmax[0], time_minmax[1])
-    # data['pseudotime_max'] = pseudotime_max
     data['min_definition'] = min_definition
-    data['feat_list'] = feat_list
-    # json_data = json.dumps(data)
-    # print(json_data)
+    data['featuredict'] = featuredict
 
     with open('OUTPUT/'+gen_filename + '_json.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, sort_keys = True, indent=4)

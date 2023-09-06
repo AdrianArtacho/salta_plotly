@@ -16,13 +16,13 @@ The script should display a plot for each of the *features* (the INPUT files eac
 >
 > *(just as reference of a look that I find appealing)*
 
-An additional parameter `figure D` would add a *weight* (0 <> 100) to each of the plots, so that they can be programatically reduced:
+An additional parameter `figure D` would add a *weight* (0. <> 1.) to each of the plots, so that they can be programatically reduced:
 
-> weight 100 = unmodified y values
+> weight 1. = unmodified y values
 >
-> weight 50 = area under the curve is 50% smaller
+> weight 0.5 = area under the curve is 50% smaller
 >
-> weight 0 = area is zero (flat plot)
+> weight 0. = area is zero (flat plot)
 >
 > etc.
 

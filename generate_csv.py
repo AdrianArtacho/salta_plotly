@@ -5,48 +5,32 @@
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-import matplotlib.ticker as ticker
-import plotly.graph_objects as go
 from scipy.stats import norm
 import statistics
 import json
 
 def main(gen_filename):
-    ##---- PARAMETERS (default)
-    pseudotime_left = 10
-    pseudotime_right = 20
-    # min_definition = 0.1
-    # pseudotime_min = 5.0
-    # pseudotime_max = 40.0
-    ##------------------------------------------------------
 
     ##---- Read parameters from a JSON file onto a dictionary
     print("Reading parameters from", 'OUTPUT/'+ gen_filename + '_json.json', "...")
     with open('OUTPUT/'+gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
-    # print(type(input_json))
-    # input_data = json.loads(input_json)
-    # print(json.dumps(input_json, indent = 4, sort_keys=True))   # pretty print JSON
-
     ##---- Parse dictionary onto PARAMETERS (global)
     min_definition = input_json['min_definition']
     pseudotime_min = input_json['time_range'][0]
     pseudotime_max = input_json['time_range'][1]
 
-    # exit()
     ##---- Parsing non-global parameters
     dict_features = []  # just the names of the fealures, in a list
-    for i in input_json['feat_list'].keys():
+    for i in input_json['featuredict'].keys():
         dict_features.append(i)
 
     print("Available features:", dict_features)    # list with all the features'keys
 
-    # exit()
-    def generate_csv(csv_name, feature_values_list, min_definition, pseudotime_min, pseudotime_max):
-
+    def generate_csv(csv_name, feature_values_list, min_definition, pseudotime_min, pseudotime_max, weight):
+        
+        # create np array fro the lower limit (zero)
         x_ctxt_min = np.array([pseudotime_min])
         y_ctxt_min = np.array([0])
         df_min = pd.DataFrame(
@@ -57,15 +41,14 @@ def main(gen_filename):
                 'tuple': 'lower_limit'
             }
         )
-        # print(df_min)
-        df_all = [df_min]
+        df_all = [df_min]   # We'll use this llist to add arrays, starting with the lower limit (zero)
         
+        # Create np arrays for each of the value pairs
         for val in feature_values_list:
-            # print(val)
             pseudotime_left = val[0]
             pseudotime_right = val[1]
 
-            ##---- Plot between -10 and 10 with .001 steps.
+            ##---- Plot between pseudotime values, with a defined minimal definition (e.g. 0.01 steps)
             x_axis = np.arange(pseudotime_left, pseudotime_right, min_definition)
 
             ##---- Calculating mean and standard deviation, asuming a standard normal distribution
@@ -74,20 +57,18 @@ def main(gen_filename):
 
             ##---- Generating y_axis values, described by the mean and the standard deviation
             y_axis = norm.pdf(x_axis, mean, sd)
-            # print("type?", type(y_axis))
-            # y_axis_rounded = np.around(y_axis,2)
 
             df_val = pd.DataFrame(
                 {
                     'x_axis': x_axis,
                     'y_axis': y_axis,
                     'feature': csv_name, 
-                    'tuple': str(int(pseudotime_left))+'-'+str(int(pseudotime_right))
+                    'tuple': str(int(pseudotime_left))+'-'+str(int(pseudotime_right))   # for reference
                 }
             )
-            df_all.append(df_val)
+            df_all.append(df_val)   # Add newly created array to the list
 
-        # print(df_all)
+        # Finally create a np array for the upper limit of the plot
         x_ctxt_max = np.array([pseudotime_max])
         y_ctxt_max = np.array([0])
         df_max = pd.DataFrame(
@@ -98,22 +79,21 @@ def main(gen_filename):
                 'tuple': 'higher_limit'
             }
         )
-        # print(df_max)
         df_all.append(df_max)
 
         concat_dataframes = pd.concat(df_all)
         print("Done appending", len(df_all), "dataframes.")
-        # print(concat_dataframes)
         
         concat_dataframes.to_csv('OUTPUT/'+gen_filename+'-'+csv_name+'.csv', index=False)
 
 
     for i in dict_features:
         print("Processing data from feature:", i)
-        feature_values_list = input_json['feat_list'][i]  # E.g. '7f'
-        generate_csv(i, feature_values_list, min_definition, pseudotime_min, pseudotime_max)
+        feature_info = input_json['featuredict'][i]  # E.g. '7f'
+        feature_values_list = feature_info['tuples_list']
+        feature_weight = feature_info['weight'] # E.g. 1. (un)
+        generate_csv(i, feature_values_list, min_definition, pseudotime_min, pseudotime_max, feature_weight)
 
-    # exit()
     ##---- merge all CSV files (all features in one CSV file)
     df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature', 'tuple'])  # empty dataframe to prepare the merging
 
@@ -121,8 +101,7 @@ def main(gen_filename):
         df_added = pd.read_csv('OUTPUT/'+gen_filename + '-' + i + '.csv')
         frames_to_merge = [df_prior, df_added]
         df_merged = pd.concat(frames_to_merge)
-            # print('df_merged:')
-            # print(df_merged)
+
         df_prior = df_merged    # Now the merged frame is the new 'prior'
 
     df_prior.to_csv('OUTPUT/'+gen_filename + '.csv', index=False)

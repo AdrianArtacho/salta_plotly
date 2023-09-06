@@ -1,5 +1,6 @@
 import json
 import PySimpleGUI as sg
+import random
 
 #---- default variables
 gen_filename = 'test'   # All derivative files will carry this string at the beginning of their name
@@ -23,9 +24,6 @@ files_list = files.split(';')
 
 print("Amount of features (input values) loaded is:", len(files_list))
 
-# import gui_abstractions.gui_choosefile as gui_choosefile
-# output = gui_choosefile.main(['Choose exchange JSON file', 'INPUT/', 'json'])
-
 #--- Opening exchange JSON files
 
 featuredict = {} # Empty dictionary
@@ -34,7 +32,6 @@ highest_frames = set()
 for file in files_list:
     print(file)
 
-    # exit()
     f = open(file)
     exchange_json = json.load(f) # returns JSON object as a dictionary
     highest_frames.add(exchange_json['highest_frame'])
@@ -48,7 +45,10 @@ for file in files_list:
         tupitem = tuple(map(frame_to_seconds, value_pair))
         tuples_list.append(tupitem)
 
-    featuredict[defining_string] = tuples_list
+    featuredict[defining_string] = {
+        'tuples_list': tuples_list,
+        'weight': random.uniform(0, 1)  # At this point I am adding random weights for testing
+    }
 
 #---------------------------------
 
@@ -57,19 +57,17 @@ if len(highest_frames) != 1:
     exit()
 
 max_frame = next(iter(highest_frames))
-# print(max_frame)
-# print(int(highest_frames))
 time_minmax = (frame_to_seconds(0), frame_to_seconds(max_frame))
 
-# exit()
+
 import json_write
 json_write.main(gen_filename, time_minmax, featuredict, min_definition)
 
-# exit()
 import generate_csv
 generate_csv.main(gen_filename)
 
-# exit()
-
 import ridgeplot
 ridgeplot.main(gen_filename)
+
+import weightgraph
+weightgraph.main(gen_filename)
