@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 def generate_distribution_from_tuples_list(list_of_tuples_lists, num_samples=1000):
     """
@@ -81,9 +82,13 @@ def optimize_k_means(points, max_clusters=10):
 
 generated_points = generate_distribution_from_tuples_list(list_of_tuples_lists=[[(40, 56), (90, 120), (200, 240)], 
                                                    [(30, 46), (70, 90), (100, 140)]])
-import matplotlib.pyplot as plt
+
+
+
 
 optimized_k_means = optimize_k_means(generated_points, max_clusters=10)
+print("done!")
+exit()
 
 plt.hist(optimized_k_means, bins=400)
 plt.show()
