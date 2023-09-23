@@ -4,6 +4,8 @@
     filepath (str): The file location of the CSV file
     save_plot (bool): Whether or not to save the plot in the same folder as the CSV
         (default is False)
+    return_values (bool): Whether or not to return the values as a dataframe
+        (default is False)
     x_column (str): Name of the column with the X values
         (default is 'x_axis')
     y_column (str): Name of the column with the Y values
@@ -39,10 +41,10 @@ def main(*argv):
         name_only = filepath.split('.')[0]
         savepath = name_only + '.png'
     
-    if num_of_args >= 2: 
+    if num_of_args >= 2: # (bool)
         save_plot = argv[1]
 
-    if num_of_args >= 3:
+    if num_of_args >= 3: # (bool)
         return_values = argv[2]
 
 
@@ -67,8 +69,6 @@ def main(*argv):
 
 
     if save_plot == True:
-        # name_only = filepath.split('.')[0]
-        # plotfile_path = name_only + '.png'
         plt.savefig(savepath)
         print("Plot saved as", savepath)
     else:
