@@ -1,10 +1,69 @@
+""" Plots the two columns from a dataframe
+
+*Args:
+    filepath (str): The file location of the CSV file
+    save_plot (bool): Whether or not to save the plot in the same folder as the CSV
+        (default is False)
+    x_column (str): Name of the column with the X values
+        (default is 'x_axis')
+    y_column (str): Name of the column with the Y values
+        (default is 'y_axis')
+    savepath (str): Custom file location to save the plot
+
+Returns:
+    It displays the plot.
+    If save_plot ==  TRUE, it also saves the plot as a PNG file.
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 
-headers = ['x_axis']
-df = pd.read_csv('OUTPUT/test-7f.csv', names=headers)
-df['x_axis'] = df['x_axis'].astype(float)
-df['y_axis'] = df['y_axis'].astype(float)
 
-df.plot()
-plt.show()
+
+def main(*argv):
+    ## Default values----------------
+    filepath = 'OUTPUT/test-7f.csv'
+    save_plot = False
+    x_column = 'x_axis'
+    y_column = 'y_axis'
+    ##-------------------------------
+
+    num_of_args = len(argv)
+    # print(num_of_args)
+
+    if num_of_args >= 1:  # path to file (str)
+        filepath = argv[0]
+        name_only = filepath.split('.')[0]
+        savepath = name_only + '.png'
+    
+    if num_of_args >= 2: 
+        save_plot = argv[1]
+
+    if num_of_args >= 3:
+        x_column = argv[2]
+
+    if num_of_args >= 4:
+        y_column = argv[3]
+
+    if num_of_args >=5:
+        savepath = argv[4]
+
+
+    print("plotting", filepath)
+    df = pd.read_csv(filepath)
+    df = df.drop(columns=['feature', 'tuple'])
+
+
+    df.plot(x=x_column, y=y_column)
+
+    if save_plot == True:
+        # name_only = filepath.split('.')[0]
+        # plotfile_path = name_only + '.png'
+        plt.savefig(savepath)
+        print("Plot saved as", savepath)
+    else:
+        plt.show()
+
+if __name__ == "__main__":
+    main()
