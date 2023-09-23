@@ -7,7 +7,7 @@ gen_filename = 'test'   # All derivative files will carry this string at the beg
 print("Project:", '['+gen_filename+'].')
 
 #----- Not sure about the best combination for a nice and accurate plot...
-multiplication_factor = 1000 # 1 = seconds; 1000 =  milllisecods
+multiplication_factor = 10 # 1 = seconds; 1000 =  milllisecods
 decimal_points = 1
 min_definition = 0.1
 

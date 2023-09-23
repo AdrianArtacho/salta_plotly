@@ -17,14 +17,16 @@ Returns:
 
 import pandas as pd
 import matplotlib.pyplot as plt
-import os
 
 
 
 def main(*argv):
     ## Default values----------------
     filepath = 'OUTPUT/test-7f.csv'
-    save_plot = False
+    save_plot = False       
+        #False: plot not saved as image; 
+        #True: plot saved under the same name (.png)
+    return_values = True
     x_column = 'x_axis'
     y_column = 'y_axis'
     ##-------------------------------
@@ -41,21 +43,28 @@ def main(*argv):
         save_plot = argv[1]
 
     if num_of_args >= 3:
-        x_column = argv[2]
+        return_values = argv[2]
+
 
     if num_of_args >= 4:
-        y_column = argv[3]
+        x_column = argv[3]
 
-    if num_of_args >=5:
-        savepath = argv[4]
+    if num_of_args >= 5:
+        y_column = argv[4]
+
+    if num_of_args >=6:
+        savepath = argv[5]
 
 
     print("plotting", filepath)
     df = pd.read_csv(filepath)
-    df = df.drop(columns=['feature', 'tuple'])
-
+    # df = df.drop(columns=['feature', 'tuple'])
+    df = df[[x_column, y_column]]
+    print(type(df))
+    print(df.shape)
 
     df.plot(x=x_column, y=y_column)
+
 
     if save_plot == True:
         # name_only = filepath.split('.')[0]
@@ -64,6 +73,9 @@ def main(*argv):
         print("Plot saved as", savepath)
     else:
         plt.show()
+    
+    if return_values:
+        return df
 
 if __name__ == "__main__":
     main()

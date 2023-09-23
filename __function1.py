@@ -80,15 +80,23 @@ def optimize_k_means(points, max_clusters=10):
 
     return best_k, cluster_centers
 
-generated_points = generate_distribution_from_tuples_list(list_of_tuples_lists=[[(40, 56), (90, 120), (200, 240)], 
-                                                   [(30, 46), (70, 90), (100, 140)]])
+list_of_tuples_lists=[[(40, 56), (90, 120), (200, 240)], 
+                      [(30, 46), (70, 90), (100, 140)],
+                      [(25, 50), (80, 96), (150, 210)]]
 
+generated_points = generate_distribution_from_tuples_list(list_of_tuples_lists)
+# print(generated_points)
 
+# Reshape your data either using array.reshape(-1, 1) 
+# if your data has a single feature or array.reshape(1, -1) 
+# if it contains a single sample.
+generated_points = generated_points.reshape(-1, 1)
 
-
-optimized_k_means = optimize_k_means(generated_points, max_clusters=10)
+optimized_k_means = optimize_k_means(generated_points, max_clusters=20)
+print(optimized_k_means)
 print("done!")
 exit()
 
 plt.hist(optimized_k_means, bins=400)
+
 plt.show()
