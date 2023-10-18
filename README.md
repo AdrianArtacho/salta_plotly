@@ -72,9 +72,9 @@ The script takes input files (from folder `/INPUT`), which are JSON files with t
 
 The main script (`PLOT.py`) should read the input JSON file(s), convert frames into seconds and store the list of value pairs from each input file as a separate list.
 
-> `input_file_A` --> list `A`: [(pair1), (pair2)... etc.)
+> `input_file_A` --> list `A`: [(pair1), (pair2)... etc.]
 >
-> `input_file_B` --> list `B`: [(pair1), (pair2)... etc.)
+> `input_file_B` --> list `B`: [(pair1), (pair2)... etc.]
 >
 > ... etc.
 >
