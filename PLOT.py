@@ -1,9 +1,15 @@
 import json
 import PySimpleGUI as sg
 import random
+# from easygui import *
+ 
+# All derivative files will carry this string at the beginning of their name
+import projectname
+# projectname.main()
+
 
 #---- default variables
-gen_filename = 'test'   # All derivative files will carry this string at the beginning of their name
+gen_filename = 'exp5'   
 print("Project:", '['+gen_filename+'].')
 
 #----- Not sure about the best combination for a nice and accurate plot...
