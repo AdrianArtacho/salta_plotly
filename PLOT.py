@@ -5,12 +5,15 @@ import random
  
 # All derivative files will carry this string at the beginning of their name
 import projectname
-# projectname.main()
-
-
-#---- default variables
-gen_filename = 'exp5'   
+featureset_name = projectname.main()
+# print(featureset_name)
+if featureset_name == None:
+    #---- default set name
+    gen_filename = 'exp_test'
+else:
+    gen_filename = featureset_name
 print("Project:", '['+gen_filename+'].')
+# exit()
 
 #----- Not sure about the best combination for a nice and accurate plot...
 multiplication_factor = 10 # 1 = seconds; 1000 =  milllisecods
