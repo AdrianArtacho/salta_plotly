@@ -13,17 +13,17 @@ The idea is to plot a list of value pairs from the input JSON file `figure A`. T
 The script should display a plot for each of the *features* (the INPUT files each represent the ranges for a different feature), stacked on each other `figure C`, preferably with some overlap like the one that the seaborn kdeplots do:
 
 > ![images/ridgeplot_example.png](images/ridgeplot_example.png)
->
+> 
 > *(just as reference of a look that I find appealing)*
 
 An additional parameter `figure D` would add a *weight* (0. <> 1.) to each of the plots, so that they can be programatically reduced:
 
 > weight 1. = unmodified y values
->
+> 
 > weight 0.5 = area under the curve is 50% smaller
->
+> 
 > weight 0. = area is zero (flat plot)
->
+> 
 > etc.
 
 Finally, all the (weighted) values generated for each plot should be combined in a black *resulting plot*, Above or below the other ones `figure E`.
@@ -73,18 +73,18 @@ The script takes input files (from folder `/INPUT`), which are JSON files with t
 The main script (`PLOT.py`) should read the input JSON file(s), convert frames into seconds and store the list of value pairs from each input file as a separate list.
 
 > `input_file_A` --> list `A`: [(pair1), (pair2)... etc.]
->
+> 
 > `input_file_B` --> list `B`: [(pair1), (pair2)... etc.]
->
+> 
 > ... etc.
->
+> 
 > `[featlist]` = list with all the sublists.
 
 Thein it would feed the the `featlist` to the script `json_write.py`, together with global and additional variables and additional parameters.
 
 This script (`json_write.py`) writes yet another JSON file, which includes lists of value pairs in seconds (one list per feature/input file) and store it in the `OUTPUT/` file.
 
-The script `generate_csv.py` then uses this newly created JSON file to generate the values fro the plots, one `.csv` file per each *feature* (aka. input file) as well as one encompassing `.csv` where all the others are merged.
+The script `generate_csv.py` then uses this newly created JSON file to generate the values for the plots, one `.csv` file per each *feature* (aka. input file) as well as one encompassing `.csv` where all the others are merged.
 
 Finally, `ridgeplot.py` reads the encompassing `.csv` file and plots the graphic.
 
