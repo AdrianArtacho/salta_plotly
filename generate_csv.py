@@ -84,7 +84,20 @@ def main(gen_filename):
         concat_dataframes = pd.concat(df_all)
         print("Done appending", len(df_all), "dataframes.")
         
-        concat_dataframes.to_csv('OUTPUT/'+gen_filename+'-'+csv_name+'.csv', index=False)
+        single_feature_path = 'OUTPUT/'+gen_filename+'-'+csv_name+'.csv'
+        concat_dataframes.to_csv(single_feature_path, index=False)
+
+        ## Add path to generated CSV file to json.json exchange file
+        with open('OUTPUT/'+gen_filename + '_json.json', 'r') as json_file:
+            json_data = json.load(json_file)
+
+            json_data['featuredict'][csv_name]['path'] = single_feature_path
+            # accidents = json_data['accidents']
+            # for accident in accidents:
+            #     accident['Turn'] = 'right'
+
+        with open('OUTPUT/'+gen_filename + '_json.json', "w") as f:
+            json.dump(json_data, f)
 
 
     for i in dict_features:

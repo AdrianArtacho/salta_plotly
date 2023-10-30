@@ -56,7 +56,8 @@ for file in files_list:
 
     featuredict[defining_string] = {
         'tuples_list': tuples_list,
-        'weight': random.uniform(0, 1)  # At this point I am adding random weights for testing
+        # 'weight': random.uniform(0, 1)  # At this point I am adding random weights for testing
+        'weight': 1  # At this point I am adding random weights for testing
     }
 
 #---------------------------------
