@@ -1,7 +1,7 @@
 import json
 import PySimpleGUI as sg
 import random
-# from easygui import *
+import gui_abstractions.gui_menu as gui_menu
  
 # All derivative files will carry this string at the beginning of their name
 import projectname
@@ -26,9 +26,17 @@ def frame_to_seconds(frame_number):
     return result
 
 
+#---------- Select path for INPUT files
+input_path_options = ['INPUT/', '../../../comparesegments/json']
+input_path = gui_menu.main(input_path_options, 
+                           "Choose where to look for input files", 
+                           "Input Path", 
+                           default_option=0, 
+                           font=('Arial Bold', 14))
+print("Input path is:", input_path)
 
 #--------------------- Load one or more files
-files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder='INPUT/')
+files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder=input_path)
 files_list = files.split(';')
 
 print("Amount of features (input values) loaded is:", len(files_list))
