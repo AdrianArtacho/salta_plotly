@@ -59,5 +59,6 @@ examples/tests/charts/*
 .venv
 
 # Bog output files
-OUTPUT/trash
+OUTPUT/*
 !OUTPUT/.gitkeep
+!OUTPUT/examples
