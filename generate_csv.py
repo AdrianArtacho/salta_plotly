@@ -22,7 +22,7 @@ def main(gen_filename):
     pseudotime_max = input_json['time_range'][1]
 
     ##---- Parsing non-global parameters
-    dict_features = []  # just the names of the fealures, in a list
+    dict_features = []  # just the names of the features, in a list
     for i in input_json['featuredict'].keys():
         dict_features.append(i)
 

@@ -65,10 +65,13 @@ for file in files_list:
         tupitem = tuple(map(frame_to_seconds, value_pair))
         tuples_list.append(tupitem)
 
+    relweight_norm = exchange_json['relnorm']
+
     featuredict[defining_string] = {
         'tuples_list': tuples_list,
         # 'weight': random.uniform(0, 1)  # At this point I am adding random weights for testing
-        'weight': 1  # At this point I am adding random weights for testing
+        # 'weight': 1  # At this point I am adding random weights for testing
+        'weight': relweight_norm
     }
 
 #---------------------------------
@@ -80,9 +83,22 @@ if len(highest_frames) != 1:
 max_frame = next(iter(highest_frames))
 time_minmax = (frame_to_seconds(0), frame_to_seconds(max_frame))
 
+## REORDERING FEATURES ACCORDING TO 'relnorm' (relative weight, normalizes) FORM LARGEST TO SMALLEST
+# print("featuredict:", featuredict)
+
+def reorder_dict_entries(dictionary):
+    sorted_entries = sorted(dictionary.items(), key=lambda x: x[1]['weight'], reverse=True)
+    ordered_dict = {key: value for key, value in sorted_entries}
+    return ordered_dict
+
+reordered_featuredict = reorder_dict_entries(featuredict)
+
+# print("reordered_keys:", reordered_featuredict)
+# exit()
+
 
 import json_write
-json_write.main(gen_filename, time_minmax, featuredict, min_definition)
+json_write.main(gen_filename, time_minmax, reordered_featuredict, min_definition)
 
 import generate_csv
 generate_csv.main(gen_filename)
