@@ -88,8 +88,6 @@ The script `generate_csv.py` then uses this newly created JSON file to generate 
 
 Finally, `ridgeplot.py` reads the encompassing `.csv` file and plots the graphic.
 
-
-
 ---
 
 ## Issue tracking
