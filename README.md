@@ -10,11 +10,11 @@ The idea is to plot a list of value pairs from the input JSON file `figure A`. T
 
 ![images/tuples-normal.drawio.png](images/tuples-normal.drawio.png)
 
-The script should display a plot for each of the *features* (the INPUT files each represent the ranges for a different feature), stacked on each other `figure C`, preferably with some overlap like the one that the seaborn kdeplots do:
+---
 
-> ![images/ridgeplot_example.png](images/ridgeplot_example.png)
-> 
-> *(just as reference of a look that I find appealing)*
+The script should display a plot for each of the *features* (the INPUT files each represent the ranges for a different feature), stacked on each other `figure C` (possibly with some overlap like the [seaborn 'ridgeplot' overlapping densitites](https://seaborn.pydata.org/examples/kde_ridgeplot.html)).
+
+---
 
 An additional parameter `figure D` would add a *weight* (0. <> 1.) to each of the plots, so that they can be programatically reduced:
 
@@ -88,11 +88,7 @@ The script `generate_csv.py` then uses this newly created JSON file to generate 
 
 Finally, `ridgeplot.py` reads the encompassing `.csv` file and plots the graphic.
 
----
 
-## D3Blocks
-
-The icing on the cake would be to adapt the code into a [D3Block format](https://towardsdatascience.com/d3blocks-the-python-library-to-create-interactive-and-standalone-d3js-charts-3dda98ce97d4) that can be deployed on a website for example, allowing the user to change the weights dynamically.
 
 ---
 
