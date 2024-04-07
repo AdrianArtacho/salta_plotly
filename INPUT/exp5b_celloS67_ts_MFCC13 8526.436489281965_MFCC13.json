@@ -1,0 +1,35 @@
+{
+    "source": "exp5b_celloS67_ts_MFCC13 8526.436489281965_MFCC13",
+    "tuples": [
+        [
+            1798,
+            1806
+        ]
+    ],
+    "overlap_f": [
+        [
+            1109,
+            1806
+        ],
+        [
+            1634,
+            1806
+        ],
+        [
+            1707,
+            1806
+        ]
+    ],
+    "overlap_b": [],
+    "dropped_f": [
+        1912,
+        2130
+    ],
+    "dropped_b": [
+        791,
+        947
+    ],
+    "highest_frame": 4068,
+    "length_seconds": 136,
+    "framerate": 30
+}

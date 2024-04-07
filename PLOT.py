@@ -46,6 +46,9 @@ print("Amount of features (input values) loaded is:", len(files_list))
 featuredict = {} # Empty dictionary
 highest_frames = set()
 
+# print("files_list:", files_list)
+# exit()
+
 for file in files_list:
     print(file)
 
