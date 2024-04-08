@@ -38,7 +38,7 @@ def main(gen_filename):
                 'x_axis': x_ctxt_min,
                 'y_axis': y_ctxt_min,
                 'feature': csv_name, 
-                'tuple': 'lower_limit'
+                'tuples': 'lower_limit'
             }
         )
         df_all = [df_min]   # We'll use this llist to add arrays, starting with the lower limit (zero)
@@ -63,7 +63,7 @@ def main(gen_filename):
                     'x_axis': x_axis,
                     'y_axis': y_axis,
                     'feature': csv_name, 
-                    'tuple': str(int(pseudotime_left))+'-'+str(int(pseudotime_right))   # for reference
+                    'tuples': str(int(pseudotime_left))+'-'+str(int(pseudotime_right))   # for reference
                 }
             )
             df_all.append(df_val)   # Add newly created array to the list
@@ -76,7 +76,7 @@ def main(gen_filename):
                 'x_axis': x_ctxt_max,
                 'y_axis': y_ctxt_max,
                 'feature': csv_name, 
-                'tuple': 'higher_limit'
+                'tuples': 'higher_limit'
             }
         )
         df_all.append(df_max)
@@ -108,7 +108,7 @@ def main(gen_filename):
         generate_csv(i, feature_values_list, min_definition, pseudotime_min, pseudotime_max, feature_weight)
 
     ##---- merge all CSV files (all features in one CSV file)
-    df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature', 'tuple'])  # empty dataframe to prepare the merging
+    df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature', 'tuples'])  # empty dataframe to prepare the merging
 
     for i in dict_features:
         df_added = pd.read_csv('OUTPUT/'+gen_filename+"/"+gen_filename + '-' + i + '.csv')
