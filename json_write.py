@@ -23,7 +23,7 @@ def main(gen_filename, time_minmax, featuredict, min_definition):
     data['min_definition'] = min_definition
     data['featuredict'] = featuredict
 
-    with open('OUTPUT/'+gen_filename + '_json.json', 'w', encoding='utf-8') as f:
+    with open('OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, sort_keys = True, indent=4)
     print("Notation saved as", gen_filename + '_json.json')
 

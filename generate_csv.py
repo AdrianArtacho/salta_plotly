@@ -12,8 +12,8 @@ import json
 def main(gen_filename):
 
     ##---- Read parameters from a JSON file onto a dictionary
-    print("Reading parameters from", 'OUTPUT/'+ gen_filename + '_json.json', "...")
-    with open('OUTPUT/'+gen_filename + '_json.json', 'r') as f:
+    print("Reading parameters from", 'OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', "...")
+    with open('OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
     ##---- Parse dictionary onto PARAMETERS (global)
@@ -84,11 +84,11 @@ def main(gen_filename):
         concat_dataframes = pd.concat(df_all)
         print("Done appending", len(df_all), "dataframes.")
         
-        single_feature_path = 'OUTPUT/'+gen_filename+'-'+csv_name+'.csv'
+        single_feature_path = 'OUTPUT/'+gen_filename+"/"+gen_filename+'-'+csv_name+'.csv'
         concat_dataframes.to_csv(single_feature_path, index=False)
 
         ## Add path to generated CSV file to json.json exchange file
-        with open('OUTPUT/'+gen_filename + '_json.json', 'r') as json_file:
+        with open('OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', 'r') as json_file:
             json_data = json.load(json_file)
 
             json_data['featuredict'][csv_name]['path'] = single_feature_path
@@ -96,7 +96,7 @@ def main(gen_filename):
             # for accident in accidents:
             #     accident['Turn'] = 'right'
 
-        with open('OUTPUT/'+gen_filename + '_json.json', "w") as f:
+        with open('OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', "w") as f:
             json.dump(json_data, f)
 
 
@@ -111,13 +111,13 @@ def main(gen_filename):
     df_prior = pd.DataFrame(columns = ['x_axis', 'y_axis', 'feature', 'tuple'])  # empty dataframe to prepare the merging
 
     for i in dict_features:
-        df_added = pd.read_csv('OUTPUT/'+gen_filename + '-' + i + '.csv')
+        df_added = pd.read_csv('OUTPUT/'+gen_filename+"/"+gen_filename + '-' + i + '.csv')
         frames_to_merge = [df_prior, df_added]
         df_merged = pd.concat(frames_to_merge)
 
         df_prior = df_merged    # Now the merged frame is the new 'prior'
 
-    df_prior.to_csv('OUTPUT/'+gen_filename + '.csv', index=False)
+    df_prior.to_csv('OUTPUT/'+gen_filename+"/"+gen_filename + '.csv', index=False)
     print("Merged CSV saved as", gen_filename + '.csv')
 
 if __name__ == "__main__":

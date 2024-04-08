@@ -4,7 +4,7 @@ import seaborn as sns
 
 def main(gen_filename): # E.g. 'test'
 
-    df_ridge = pd.read_csv('OUTPUT/'+gen_filename+'.csv')
+    df_ridge = pd.read_csv('OUTPUT/'+gen_filename+"/"+gen_filename+'.csv')
 
     #---- change color scale for each feature
     list_features = list(set(df_ridge['feature']))
@@ -43,7 +43,7 @@ def main(gen_filename): # E.g. 'test'
 
         
     kde_ridge(df_ridge, 'x_axis', 'feature', "Awesome Title")
-    plt.savefig('OUTPUT/'+gen_filename + '.png')
+    plt.savefig('OUTPUT/'+gen_filename+"/"+gen_filename + '.png')
     plt.show()
 
 if __name__ == "__main__":

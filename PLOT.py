@@ -96,12 +96,17 @@ reordered_featuredict = reorder_dict_entries(featuredict)
 # print("reordered_keys:", reordered_featuredict)
 # exit()
 
+## CREATE FOLDER FOR THE FILES (within /OUTPUT)
+import create_folder
+create_folder.main(gen_filename, output_folder="OUTPUT")
+# exit()
 
 import json_write
 json_write.main(gen_filename, time_minmax, reordered_featuredict, min_definition)
 
 import generate_csv
 generate_csv.main(gen_filename)
+# exit()
 
 import ridgeplot
 ridgeplot.main(gen_filename)

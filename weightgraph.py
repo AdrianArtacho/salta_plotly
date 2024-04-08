@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 def main(gen_filename):
-    print("Reading parameters from", 'OUTPUT/'+ gen_filename + '_json.json', "...")
-    with open('OUTPUT/'+gen_filename + '_json.json', 'r') as f:
+    print("Reading parameters from", 'OUTPUT/'+ gen_filename+"/"+gen_filename + '_json.json', "...")
+    with open('OUTPUT/'+gen_filename+"/"+gen_filename + '_json.json', 'r') as f:
         input_json = json.load(f)
 
     list_features = []
@@ -64,7 +64,7 @@ def main(gen_filename):
 
     ## Apply the function
     radial_plot(df_weights, 'weight_value', 'weights!')
-    plt.savefig('OUTPUT/' + str(gen_filename) + '-weights.png')
+    plt.savefig('OUTPUT/' + str(gen_filename)+"/"+str(gen_filename) + '-weights.png')
 
 if __name__ == "__main__":
     main()
