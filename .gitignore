@@ -58,7 +58,10 @@ examples/tests/charts/*
 # Environments
 .venv
 
-# Bog output files
+# Big output files
 OUTPUT/*
 !OUTPUT/.gitkeep
 !OUTPUT/examples
+
+INPUT/*
+!INPUT/.gitkeet
