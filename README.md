@@ -52,6 +52,12 @@ In order to run the main script, just run:
 python PLOT.py
 ```
 
+Open questions:
+
+- multiplication factor
+
+- dealing with heterogeneous csv file names (how to extract the feature names)
+
 ---
 
 ## Detailed description

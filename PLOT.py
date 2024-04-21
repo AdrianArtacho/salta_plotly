@@ -2,6 +2,8 @@ import json
 import PySimpleGUI as sg
 import random
 import gui_abstractions.gui_menu as gui_menu
+import def_string
+import string_source_gui
  
 # All derivative files will carry this string at the beginning of their name
 import projectname
@@ -41,7 +43,7 @@ files = sg.popup_get_file('Browse to select one or more files', multiple_files=T
 files_list = files.split(';')
 
 print("Amount of features (input values) loaded is:", len(files_list))
-
+# exit()
 #--- Opening exchange JSON files
 
 featuredict = {} # Empty dictionary
@@ -50,13 +52,35 @@ highest_frames = set()
 # print("files_list:", files_list)
 # exit()
 
+string_source_options = ("Extract Feature name from 'source' key in  the exchange JSON file.",
+                        "Extract Feature name from file name.")
+numeric_from_1, user_choice = string_source_gui.main(preselected=1,
+                                                     options=string_source_options,
+                                                     verbose=False)
+
+
+
+string_guess=[-3]
+
 for file in files_list:
     print(file)
 
     f = open(file)
     exchange_json = json.load(f) # returns JSON object as a dictionary
     highest_frames.add(exchange_json['highest_frame'])
-    defining_string = exchange_json['source'].split('_')[-1]
+    
+    if user_choice == string_source_options[0]:
+        string_source = exchange_json['source']
+    elif user_choice == string_source_options[1]:
+        string_source = file
+    
+    concatenated_result, negative_indices, selected_parts = def_string.main(string_source, 
+                                                                            string_guess=string_guess, 
+                                                                            verbose=True)
+    # defining_string = exchange_json['source'].split('_')[-1]
+    defining_string = concatenated_result
+    string_guess = negative_indices
+
     exchange_tuples = exchange_json['tuples']   
     print("Feature:", defining_string, "("+str(len(exchange_tuples)) + " value pairs)")
 
@@ -75,6 +99,7 @@ for file in files_list:
         'weight': relweight_norm
     }
 
+# exit()
 #---------------------------------
 
 if len(highest_frames) != 1:
