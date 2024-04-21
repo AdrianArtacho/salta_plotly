@@ -27,7 +27,8 @@ def frame_to_seconds(frame_number):
 
 
 #---------- Select path for INPUT files
-input_path_options = ['INPUT/', '../../../comparesegments/json']
+input_path_options = ['INPUT/', '../../../comparesegments/json',
+                      '../comparesegments/json']
 input_path = gui_menu.main(input_path_options, 
                            "Choose where to look for input files", 
                            "Input Path", 
