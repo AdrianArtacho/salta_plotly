@@ -1,7 +1,7 @@
 import json
 import PySimpleGUI as sg
 import random
-import gui_abstractions.gui_menu as gui_menu
+import gui.gui_menu as gui_menu
 import def_string
 import string_source_gui
  

@@ -7,7 +7,7 @@ filepath = 'OUTPUT/test-14f.csv'
 #-------------------
 
 # if it is in a nested folder 'gui_abstractions/'
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 filepath = gui_choosefile.main(["The title of the GUI dialog window", 'OUTPUT/', '.csv'])
 print(filepath)
 
