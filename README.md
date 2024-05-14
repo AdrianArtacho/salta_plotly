@@ -8,7 +8,7 @@ This script processes lists of ranges (value pairs each defining a range in a fr
 
 The idea is to plot a list of value pairs from the input JSON file `figure A`. Then, generate a normal distribution curve between those values `figure B`. I favored Kernel density estimation (kde) plots in the past because I want the area below the curve to be the same across all curves, regardless of the range size.
 
-![images/tuples-normal.drawio.png](images/tuples-normal.drawio.png)
+![images/tuples-normal.drawio.png](doc/images/plotl_tuples-normal.drawio.png)
 
 ---
 
@@ -98,9 +98,9 @@ Finally, `ridgeplot.py` reads the encompassing `.csv` file and plots the graphic
 
 ## Issue tracking
 
-- [Issue:](issues/issues.md) [False](issues/issues.md#issue-time-axis-doesnt-match-data)
-- [Issue:](issues/issues.md) [layout changed to tight](issues/issues.md#issue-layout-has-changed-to-tight)
-- [Issue:](issues/issues.md) [certificate failed](issues/issues.md#issue-certificate-verify-failed)
+- [Issue:](doc/issues/plotl_issues.md) [False](doc/issues/plotl_issues.md#issue-time-axis-doesnt-match-data)
+- [Issue:](doc/issues/plotl_issues.md) [layout changed to tight](doc/issues/plotl_issues.md#issue-layout-has-changed-to-tight)
+- [Issue:](doc/issues/plotl_issues.md) [certificate failed](doc/issues/plotl_issues.md#issue-certificate-verify-failed)
 
 ---
 
