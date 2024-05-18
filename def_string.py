@@ -42,7 +42,11 @@ def main(file_path, string_guess=[-1, -2], verbose=False):
 
     guesslist = []
     for guess in string_guess:
-        guestring = parts[guess]
+        try:
+            guestring = parts[guess]
+        except IndexError:
+            guestring = parts[-1]
+        
         guesslist.append(guestring)
         if verbose:
             print("guess", guess, "guestring", guestring)

@@ -19,7 +19,14 @@ def main(gen_filename):
   
     # Create the pandas DataFrame
     df_weights = pd.DataFrame(list_df, columns=['feature_name', 'weight_value'])
+    # print(df_weights)
+
+    weightfile_path = 'OUTPUT/'+gen_filename+'/weights.csv'
+    df_weights_sorted = df_weights.sort_values(by='weight_value', ascending=False)
     print(df_weights)
+
+    df_weights_sorted.to_csv(weightfile_path, index=False)
+    print("weights saved onto", weightfile_path)
 
 
     # set color palette, lower and max values 

@@ -4,9 +4,15 @@ import random
 import gui.gui_menu as gui_menu
 import def_string
 import string_source_gui
+import create_folder
+import json_write
+import generate_csv
+import projectname
+import ridgeplot
+import weightgraph
  
 # All derivative files will carry this string at the beginning of their name
-import projectname
+
 featureset_name = projectname.main()
 # print(featureset_name)
 if featureset_name == None:
@@ -123,19 +129,19 @@ reordered_featuredict = reorder_dict_entries(featuredict)
 # exit()
 
 ## CREATE FOLDER FOR THE FILES (within /OUTPUT)
-import create_folder
+
 create_folder.main(gen_filename, output_folder="OUTPUT")
 # exit()
 
-import json_write
+
 json_write.main(gen_filename, time_minmax, reordered_featuredict, min_definition)
 
-import generate_csv
+
 generate_csv.main(gen_filename)
 # exit()
 
-import ridgeplot
+
 ridgeplot.main(gen_filename)
 
-import weightgraph
+
 weightgraph.main(gen_filename)

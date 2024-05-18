@@ -56,7 +56,7 @@ Open questions:
 
 - multiplication factor
 
-- dealing with heterogeneous csv file names (how to extract the feature names)
+- dealing with heterogeneous `.csv` file names (how to extract the feature names)
 
 ---
 
@@ -86,7 +86,7 @@ The main script (`PLOT.py`) should read the input JSON file(s), convert frames i
 > 
 > `[featlist]` = list with all the sublists.
 
-Thein it would feed the the `featlist` to the script `json_write.py`, together with global and additional variables and additional parameters.
+Then it would feed the the `featlist` to the script `json_write.py`, together with global and additional variables and additional parameters.
 
 This script (`json_write.py`) writes yet another JSON file, which includes lists of value pairs in seconds (one list per feature/input file) and store it in the `OUTPUT/` file.
 
