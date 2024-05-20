@@ -58,8 +58,8 @@ highest_frames = set()
 # print("files_list:", files_list)
 # exit()
 
-string_source_options = ("Extract Feature name from 'source' key in  the exchange JSON file.",
-                        "Extract Feature name from file name.")
+string_source_options = ("Extract Feature name from 'source' key in  the exchange JSON file",
+                        "EXTRACT FEATURE NAME FROM FILE NAME")
 numeric_from_1, user_choice = string_source_gui.main(preselected=1,
                                                      options=string_source_options,
                                                      verbose=False)
