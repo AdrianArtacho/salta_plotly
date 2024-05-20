@@ -1,10 +1,14 @@
 import PySimpleGUI as sg
 
 def main():
+
+    # Define a larger font
+    large_font = ('Helvetica', 16)
+
     # sg.theme('DarkAmber')   # Add a touch of color
     # All the stuff inside your window.
-    layout = [  [sg.Text('All files generated down the line will share this descriptive string at the beginning or their names.')],
-                [sg.Text('Enter the name of the feature set'), sg.InputText()],
+    layout = [  [sg.Text('All files generated down the line will share this descriptive string at the beginning or their names.', font=large_font)],
+                [sg.Text('Enter the name of the feature set', font=large_font), sg.InputText()],
                 [sg.Button('Ok'), sg.Button('Cancel')] ]
 
     # Create the Window
