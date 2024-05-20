@@ -65,3 +65,7 @@ OUTPUT/*
 
 INPUT/*
 !INPUT/.gitkeet
+
+# Ignore temporary guess values
+guess/*
+!guess/.gitkeep

@@ -35,8 +35,9 @@ def frame_to_seconds(frame_number):
 
 
 #---------- Select path for INPUT files
-input_path_options = ['INPUT/', '../../../comparesegments/json',
-                      '../comparesegments/json']
+input_path_options = ['INPUT/', 
+                      '../comparesegments/json',
+                      '../../../comparesegments/json']
 input_path = gui_menu.main(input_path_options, 
                            "Choose where to look for input files", 
                            "Input Path", 
@@ -45,7 +46,8 @@ input_path = gui_menu.main(input_path_options,
 print("Input path is:", input_path)
 
 #--------------------- Load one or more files
-files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder=input_path)
+large_font = ('Helvetica', 16)
+files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder=input_path, font=large_font)
 files_list = files.split(';')
 
 print("Amount of features (input values) loaded is:", len(files_list))

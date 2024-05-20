@@ -21,9 +21,10 @@ def main(preselected=1, options=("Extract Feature name from 'source' key in  the
     other_option = options[other-1]
 
     # Create the popup window
+    large_font = ('Helvetica', 16)
     layout = [
-        [sg.Text("Choose an option:")],
-        [sg.Button(preselected_option), sg.Button(other_option)]
+        [sg.Text("Choose an option:", font=large_font)],
+        [sg.Button(preselected_option, font=large_font), sg.Button(other_option, font=large_font)]
     ]
     window = sg.Window("Choose Option", layout)
 

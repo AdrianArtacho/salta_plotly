@@ -1,5 +1,6 @@
 import json
 import PySimpleGUI as sg
+import string_guessing
 
 def split_path(path):
     # Split the path by both spaces and underscores
@@ -8,15 +9,16 @@ def split_path(path):
 
 def create_window(parts, default_selections=None):
     # Create checkboxes for each part, preselect defaults if provided
+    large_font = ('Helvetica', 16)
     layout = [
-        [sg.Checkbox(part, default=(part in default_selections), key=part) for part in parts],
-        [sg.Text("Custom String:"), sg.InputText(key='_CUSTOM_STRING_')],
+        [sg.Checkbox(part, default=(part in default_selections), key=part, font=large_font) for part in parts],
+        [sg.Text("Custom String:", font=large_font), sg.InputText(key='_CUSTOM_STRING_')],
         [sg.Button('OK'), sg.Button('Cancel')]
     ]
 
     # return sg.Window('Select Parts of the Path', layout)
     # window = sg.Window('Select Parts of the Path', layout, finalize=True)
-    return sg.Window('Select Parts of the Path', layout, return_keyboard_events=True)
+    return sg.Window('Select Parts of the Path (TAB + SPACEBAR)', layout, return_keyboard_events=True)
 
     # Set the focus on the 'OK' button
     # if default_selections:
@@ -36,9 +38,24 @@ def find_negative_index(lst, element):
 def main(file_path, string_guess=[-1, -2], verbose=False): 
     # file_path = '/Users/artacho/Work/Dissertation/CODE/salta/plotly/INPUT/exp5b_audio-R/exp5b_AUDIO_FLUTES67_ts_ChromaVector2 124984.80899496462_cuts.json'
     parts = split_path(file_path)
+    number_of_parts = len(parts)
+    print("number_of_parts", number_of_parts)
+    print("string_guess", string_guess)
+
+    guess_stored_value = string_guessing.lookup(str(number_of_parts))
+    print("guess_stored_value", guess_stored_value)
+
+    if guess_stored_value == None:
+        string_guess = string_guess
+    else:
+        string_guess = guess_stored_value
+
+    print("string_guess", string_guess)
+    # exit()
     if verbose:
         print("parts", parts)
         print(string_guess)
+        print("number_of_parts", number_of_parts)
 
     guesslist = []
     for guess in string_guess:
@@ -64,6 +81,8 @@ def main(file_path, string_guess=[-1, -2], verbose=False):
         elif event == 'OK' or (event == '\r' and values['_KEYS_'] == '\r'):
             # Collect and concatenate selected parts
             selected_parts = [part for part in parts if values.get(part)]
+
+            print("selected_parts", selected_parts)
             custom_string = values['_CUSTOM_STRING_'].strip()
             concatenated_result = custom_string if custom_string else ''.join(selected_parts)
             # concatenated_result = ''.join(selected_parts)
@@ -79,7 +98,9 @@ def main(file_path, string_guess=[-1, -2], verbose=False):
     else:
         negative_indices = [find_negative_index(parts, item) for item in selected_parts]
         
-    
+    print("NEGATIVE INDICES--------------------", negative_indices, "(for parts)", number_of_parts)
+    string_guessing.save(number_of_parts, negative_indices)
+
     if verbose:
         print("Defining string:", concatenated_result)
         print("negative indices", negative_indices)
