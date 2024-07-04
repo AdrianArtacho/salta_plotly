@@ -35,9 +35,97 @@ def find_negative_index(lst, element):
     except ValueError:
         return None  # or raise an error, or handle it some other way
 
+# def remove_floats_and_custom_elements(input_list):
+#     custom_list = ['ts', 'cuts.json']
+    
+#     def is_convertible_to_float(value):
+#         try:
+#             float(value)
+#             return True
+#         except ValueError:
+#             return False
+
+#     return [item for item in input_list if not (isinstance(item, float) or (isinstance(item, str) and is_convertible_to_float(item)) or item in custom_list)]
+
+# def remove_floats_and_custom_elements(input_list):
+#     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 'mpipe',
+#                    'audio']
+    
+#     def is_convertible_to_float(value):
+#         try:
+#             float(value)
+#             return True
+#         except ValueError:
+#             return False
+
+#     return [
+#         item for item in input_list 
+#         if not (
+#             isinstance(item, float) 
+#             or (isinstance(item, str) and (is_convertible_to_float(item) or '/' in item))
+#             or item in custom_list
+#         )
+#     ]
+
+# def remove_floats_custom_and_slash_elements(input_list):
+#     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 'mpipe', 'audio', 'd', 'feat']
+    
+#     def is_convertible_to_float(value):
+#         try:
+#             float(value)
+#             return True
+#         except ValueError:
+#             return False
+    
+#     return [
+#         item for item in input_list 
+#         if not (
+#             isinstance(item, float) 
+#             or (isinstance(item, str) and is_convertible_to_float(item) and '.' in item)
+#             or (isinstance(item, str) and '/' in item)
+#             or item in custom_list
+#         )
+#     ]
+
+def remove_floats_custom_and_substring_elements(input_list):
+    custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 
+                   'mpipe', 'audio', 'feat', 'd', 'inert', 'S33']
+    substrings_list = ['interpol', 'audio', 'cello', 'FLUTE', 'mpipe']
+    
+    def is_convertible_to_float(value):
+        try:
+            float(value)
+            return True
+        except ValueError:
+            return False
+    
+    def starts_with_any_substring(value, substrings):
+        return any(value.startswith(sub) for sub in substrings)
+    
+    return [
+        item for item in input_list 
+        if not (
+            isinstance(item, float) 
+            or (isinstance(item, str) and is_convertible_to_float(item) and '.' in item)
+            or (isinstance(item, str) and '/' in item)
+            or (isinstance(item, str) and starts_with_any_substring(item, substrings_list))
+            or item in custom_list
+        )
+    ]
+
 def main(file_path, string_guess=[-1, -2], verbose=False): 
     # file_path = '/Users/artacho/Work/Dissertation/CODE/salta/plotly/INPUT/exp5b_audio-R/exp5b_AUDIO_FLUTES67_ts_ChromaVector2 124984.80899496462_cuts.json'
     parts = split_path(file_path)
+    if verbose:
+        print(type(parts))
+        print(parts)
+    pruned_parts = remove_floats_custom_and_substring_elements(parts)
+    if verbose:
+        print(pruned_parts)
+    parts = pruned_parts
+    if verbose:
+        print(parts)
+    # exit()
     number_of_parts = len(parts)
     print("number_of_parts", number_of_parts)
     print("string_guess", string_guess)

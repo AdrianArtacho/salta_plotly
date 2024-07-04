@@ -8,7 +8,7 @@ def main():
     # sg.theme('DarkAmber')   # Add a touch of color
     # All the stuff inside your window.
     layout = [  [sg.Text('All files generated down the line will share this descriptive string at the beginning or their names.', font=large_font)],
-                [sg.Text('Enter the name of the feature set', font=large_font), sg.InputText(font=large_font)],
+                [sg.Text('Enter the name of the feature set', font=large_font), sg.InputText(default_text='exp?_pdps_?', font=large_font)],
                 [sg.Button('Ok'), sg.Button('Cancel')] ]
 
     # Create the Window
