@@ -89,8 +89,10 @@ def find_negative_index(lst, element):
 
 def remove_floats_custom_and_substring_elements(input_list):
     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 
-                   'mpipe', 'audio', 'feat', 'd', 'inert', 'S33']
-    substrings_list = ['interpol', 'audio', 'cello', 'FLUTE', 'mpipe']
+                   'mpipe', 'audio', 'feat', 'd', 'inert', 
+                   'S33', 'inf']
+    substrings_list = ['interpol', 'audio', 'cello', 'FLUTE', 
+                       'mpipe', 'CC-']
     
     def is_convertible_to_float(value):
         try:
