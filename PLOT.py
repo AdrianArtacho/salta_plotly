@@ -98,7 +98,15 @@ for file in files_list:
         tupitem = tuple(map(frame_to_seconds, value_pair))
         tuples_list.append(tupitem)
 
-    relweight_norm = exchange_json['relnorm']
+    # Check for the key 'relnorm'
+    if 'relnorm' not in exchange_json:
+        print("relnorm = null")
+        # print(exchange_json['relnorm'])
+        relweight_norm = 0
+    else:
+        relweight_norm = exchange_json['relnorm']
+
+    print("relweight_norm:", relweight_norm)
 
     featuredict[defining_string] = {
         'tuples_list': tuples_list,
