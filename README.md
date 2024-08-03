@@ -109,3 +109,13 @@ Finally, `ridgeplot.py` reads the encompassing `.csv` file and plots the graphic
 - General [visualisation examples](https://towardsdatascience.com/8-visualizations-with-python-to-handle-multiple-time-series-data-19b5b2e66dd0)
 
 - KDE Estimation [tutorial](https://seaborn.pydata.org/tutorial/distributions.html#tutorial-kde) and [seaborn kde tutorial](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)
+
+---
+
+## IMPROVEMENTS
+
+Since the names for features is not that large, when letting the user determine the identifying string for the feature (based on either the JSON file or the file name) one could:
+
+- offer already the concatenated string on the 'custom string' field
+
+- If the --already concatenated-- string matches a list of predetermined feature identifiers, just go with it and don't bother the user!
