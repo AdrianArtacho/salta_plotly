@@ -35,7 +35,7 @@ Finally, all the (weighted) values generated for each plot should be combined in
 After cloning the git repository,
 you may want to create a virtual environment:
 
-```shell
+```bash
 # Create VENV in folder 'venv', which is ignored by .gitignore
 python3 -m venv ./.venv
 
@@ -48,7 +48,7 @@ source .venv/bin/activate
 
 In order to run the main script, just run:
 
-```shell
+```bash
 python PLOT.py
 ```
 

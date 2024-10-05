@@ -16,15 +16,7 @@ def create_window(parts, default_selections=None):
         [sg.Button('OK'), sg.Button('Cancel')]
     ]
 
-    # return sg.Window('Select Parts of the Path', layout)
-    # window = sg.Window('Select Parts of the Path', layout, finalize=True)
     return sg.Window('Select Parts of the Path (TAB + SPACEBAR)', layout, return_keyboard_events=True)
-
-    # Set the focus on the 'OK' button
-    # if default_selections:
-    #     window.default_button_element = window['OK']
-
-    # return window
 
 def find_negative_index(lst, element):
     try:
@@ -34,58 +26,6 @@ def find_negative_index(lst, element):
         return negative_index
     except ValueError:
         return None  # or raise an error, or handle it some other way
-
-# def remove_floats_and_custom_elements(input_list):
-#     custom_list = ['ts', 'cuts.json']
-    
-#     def is_convertible_to_float(value):
-#         try:
-#             float(value)
-#             return True
-#         except ValueError:
-#             return False
-
-#     return [item for item in input_list if not (isinstance(item, float) or (isinstance(item, str) and is_convertible_to_float(item)) or item in custom_list)]
-
-# def remove_floats_and_custom_elements(input_list):
-#     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 'mpipe',
-#                    'audio']
-    
-#     def is_convertible_to_float(value):
-#         try:
-#             float(value)
-#             return True
-#         except ValueError:
-#             return False
-
-#     return [
-#         item for item in input_list 
-#         if not (
-#             isinstance(item, float) 
-#             or (isinstance(item, str) and (is_convertible_to_float(item) or '/' in item))
-#             or item in custom_list
-#         )
-#     ]
-
-# def remove_floats_custom_and_slash_elements(input_list):
-#     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 'mpipe', 'audio', 'd', 'feat']
-    
-#     def is_convertible_to_float(value):
-#         try:
-#             float(value)
-#             return True
-#         except ValueError:
-#             return False
-    
-#     return [
-#         item for item in input_list 
-#         if not (
-#             isinstance(item, float) 
-#             or (isinstance(item, str) and is_convertible_to_float(item) and '.' in item)
-#             or (isinstance(item, str) and '/' in item)
-#             or item in custom_list
-#         )
-#     ]
 
 def remove_floats_custom_and_substring_elements(input_list):
     custom_list = ['ts', 'cuts.json', 'AUDIO', 'cuts', 

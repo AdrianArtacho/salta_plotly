@@ -1,8 +1,9 @@
 import json
 import PySimpleGUI as sg
 import random
-import gui.gui_menu as gui_menu
-import def_string
+import gui.gui_menu_t as gui_menu
+import gui.gui_browse_t as gui_browse
+import def_string_t as def_string
 import string_source_gui
 import create_folder
 import json_write
@@ -10,10 +11,18 @@ import generate_csv
 import projectname
 import ridgeplot
 import weightgraph
+import gui.gui_enterstring_t as gui_enterstring
  
 # All derivative files will carry this string at the beginning of their name
 
-featureset_name = projectname.main()
+# featureset_name = projectname.main()
+featureset_name = gui_enterstring.main('All files generated down the line will share this descriptive string at the beginning or their names.', 
+                                       'Enter the name of the feature set', 
+                                       'Feature Set Name', 
+                                    #    font=("Arial", 16), 
+                                       default_text='exp?_pdps_?', 
+                                       verbose=False)
+
 # print(featureset_name)
 if featureset_name == None:
     #---- default set name
@@ -45,10 +54,24 @@ input_path = gui_menu.main(input_path_options,
                            font=('Arial Bold', 14))
 print("Input path is:", input_path)
 
+# exit()
 #--------------------- Load one or more files
 large_font = ('Helvetica', 16)
-files = sg.popup_get_file('Browse to select one or more files', multiple_files=True, initial_folder=input_path, font=large_font)
-files_list = files.split(';')
+# files = sg.popup_get_file('Browse to select one or more files', 
+#                           multiple_files=True, 
+#                           initial_folder=input_path, font=large_font)
+
+files = gui_browse.main(params_title='Browse to select one or more files', 
+                 params_initbrowser=input_path, 
+                 params_extensions=('.json',), 
+                 multiple_files=True,
+                #  size='',   #Useless, here wor back-compatibility
+                 verbose=False)
+
+print(files)
+# exit()
+# files_list = files.split(';')
+files_list = files
 
 print("Amount of features (input values) loaded is:", len(files_list))
 # exit()
