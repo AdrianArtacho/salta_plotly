@@ -107,7 +107,7 @@ for file in files_list:
     
     concatenated_result, negative_indices, selected_parts = def_string.main(string_source, 
                                                                             string_guess=string_guess, 
-                                                                            verbose=True)
+                                                                            verbose=False)
     # defining_string = exchange_json['source'].split('_')[-1]
     defining_string = concatenated_result
     string_guess = negative_indices

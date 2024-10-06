@@ -2,6 +2,10 @@ import json
 import string_guessing
 
 local_discarded_list = []
+preapproved_parts = ['left', 'right',
+                     'ankle', 'ear', 'elbow', 'eye', 'inner', 'outer', 'index', 'heel', 
+                     'hip', 'knee', 'pinky', 'shoulder', 'thumb', 'wrist', 'mouth', 'nose', 
+                    ]
 
 def split_path(path):
     """Split the path by both spaces and underscores."""
@@ -49,16 +53,16 @@ def remove_floats_custom_and_substring_elements(input_list):
 
 def terminal_select_parts(parts, default_selections=None, verbose=False):
     """Allow the user to select parts via terminal input."""
-    print("Please select the parts to include (y = yes, n = no):")
+    # print("Please select the parts to include (y = yes, n = no):")
     
     selected_parts = []
     for part in parts:
         if part not in local_discarded_list: ##AAB
             default_choice = 'y' if part in default_selections else 'n'
-            choice = input(f"Include part '{part}'? (y/n) [default={default_choice}]: ").strip().lower()
+            choice = input(f"Include '{part}'? (y/n) [default={default_choice}]: ").strip().lower()
             if not choice:
                 choice = default_choice
-                print("not choice!")
+                # print("not choice!")
             if choice == 'y':
                 selected_parts.append(part)
                 # print("yes choice!")
@@ -103,13 +107,14 @@ def main(file_path, string_guess=[-1, -2], verbose=False):
     suggested_string = ''.join(selected_parts)
 
     # Ask for a custom string, pre-suggested with the concatenated result from the selected parts
-    custom_string = input(f"Enter a custom string (leave empty to use '{suggested_string}'): ").strip()
+    custom_string = input(f"------> '{suggested_string}' (ENTER to validate or type custom string): ").strip()
 
     # If the user didn't enter a custom string, use the suggested string
     if not custom_string:
         custom_string = suggested_string
 
-    print(f"Concatenated result: {custom_string}")
+    if verbose:
+        print(f"Concatenated result: {custom_string}")
 
     # Calculate negative indices
     if custom_string:
