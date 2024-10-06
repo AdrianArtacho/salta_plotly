@@ -12,6 +12,7 @@ import projectname
 import ridgeplot
 import weightgraph
 import gui.gui_enterstring_t as gui_enterstring
+import framerate_issue
  
 # All derivative files will carry this string at the beginning of their name
 
@@ -36,10 +37,24 @@ print("Project:", '['+gen_filename+'].')
 multiplication_factor = 10 # 1 = seconds; 1000 =  milllisecods
 decimal_points = 1
 min_definition = 0.1
+established_framerate = 'None yet'
 
-def frame_to_seconds(frame_number):
+def frame_to_seconds(frame_number, 
+                     established_framerate=established_framerate, 
+                     verbose=True):
+
+    if verbose:
+        print("exchange_json:", exchange_json)
+    
     framerate = exchange_json['framerate']
-    result = int(frame_number * multiplication_factor * 10**decimal_points / framerate) / 10**decimal_points
+    
+    if verbose:
+        print("framerate:", framerate)
+
+    framerate_confirmed, newly_established_framerate = framerate_issue.main(framerate, established_framerate)
+    established_framerate = newly_established_framerate
+
+    result = int(frame_number * multiplication_factor * 10**decimal_points / framerate_confirmed) / 10**decimal_points
     return result
 
 
