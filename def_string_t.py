@@ -3,8 +3,8 @@ import string_guessing
 
 local_discarded_list = []
 preapproved_parts = ['left', 'right',
-                     'ankle', 'ear', 'elbow', 'eye', 'inner', 'outer', 'index', 'heel', 
-                     'hip', 'knee', 'pinky', 'shoulder', 'thumb', 'wrist', 'mouth', 'nose', 
+                     'ankle', 'ear', 'elbow', 'eye', 'inner', 'outer', 'index', 'heel', 'foot', # MPIPE
+                     'hip', 'knee', 'pinky', 'shoulder', 'thumb', 'wrist', 'mouth', 'nose',     # MPIPE
                     ]
 
 def split_path(path):
@@ -59,7 +59,13 @@ def terminal_select_parts(parts, default_selections=None, verbose=False):
     for part in parts:
         if part not in local_discarded_list: ##AAB
             default_choice = 'y' if part in default_selections else 'n'
-            choice = input(f"Include '{part}'? (y/n) [default={default_choice}]: ").strip().lower()
+            if part in preapproved_parts:
+                choice = 'y'
+                # print("Preapproved, hence 'y'")
+            else:
+                choice = input(f"Include '{part}'? (y/n) [default={default_choice}]: ").strip().lower()
+            
+            # print("choice:", choice)
             if not choice:
                 choice = default_choice
                 # print("not choice!")
