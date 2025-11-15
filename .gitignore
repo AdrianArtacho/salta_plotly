@@ -69,3 +69,4 @@ INPUT/*
 # Ignore temporary guess values
 guess/*
 !guess/.gitkeepOUTPUT/
+OUTPUT/
